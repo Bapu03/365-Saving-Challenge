@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>365 Saving Challenge</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#062a20">
+<style>
+:root{--bg:#062a20;--em:#0a3a2c;--em2:#0f4f3b;--em3:#14634a;--gold:#f4c04e;--gold2:#d99a1f;--cream:#fff6df;--ink:#3a2a00;--dim:rgba(255,246,223,.62);--line:rgba(255,246,223,.10);--tx:#fff6df;--pn1:rgba(20,99,74,.55);--pn2:rgba(10,58,44,.85);--mon1:rgba(15,79,59,.9);--mon2:rgba(10,58,44,.95);--r0:rgba(255,246,223,.05);--r1:rgba(20,99,74,.45);--row1:rgba(20,99,74,.5);--row2:rgba(255,246,223,.07);--hl:#f4c04e;--bg0:#0f4f3b;--missbg:rgba(255,246,223,.14);--track:rgba(255,246,223,.12);--inp:#0a3a2c}
+html.light{--bg:#efe2bd;--dim:rgba(10,58,44,.66);--line:rgba(10,58,44,.15);--tx:#0a3a2c;--pn1:#fffaf0;--pn2:#f8efd6;--mon1:#fffaf0;--mon2:#f6ecd0;--r0:rgba(10,58,44,.06);--r1:rgba(244,192,78,.2);--row1:rgba(244,192,78,.18);--row2:rgba(10,58,44,.05);--hl:#8a5d00;--bg0:#fff8e6;--missbg:rgba(244,192,78,.28);--track:rgba(10,58,44,.12);--inp:#fff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{background:var(--bg)}
+body{margin:0;color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;max-width:520px;margin:auto;padding:calc(12px + env(safe-area-inset-top,0px)) 12px calc(24px + env(safe-area-inset-bottom,0px));background:radial-gradient(120% 60% at 50% 0%,var(--bg0) 0%,var(--bg) 70%) fixed;min-height:100vh}
+button{font:inherit;border:0;cursor:pointer;touch-action:manipulation}
+.hero{position:relative;overflow:hidden;border-radius:24px;padding:18px 16px 14px;background:linear-gradient(135deg,var(--em3),var(--em) 70%);border:1px solid rgba(244,192,78,.35);box-shadow:0 10px 26px rgba(0,0,0,.35);display:flex;align-items:center;gap:8px}
+.hero h1{margin:0;font-size:22px;line-height:1.2;color:var(--gold)}
+.hero p{margin:6px 0 0;font-size:13px;color:rgba(255,246,223,.7)}
+.hero svg.pig{width:120px;flex:none;filter:drop-shadow(0 6px 8px rgba(0,0,0,.35))}
+.fall{animation:fall 2.4s ease-in infinite}
+@keyframes fall{0%{transform:translateY(-14px);opacity:0}25%{opacity:1}70%{transform:translateY(22px);opacity:1}100%{transform:translateY(26px);opacity:0}}
+.bob{animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-3px)}}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.st{border-radius:18px;padding:10px 6px;text-align:center;border:1px solid var(--line)}
+.st:nth-child(1){background:linear-gradient(160deg,var(--gold),var(--gold2));color:var(--ink)}
+.st:nth-child(2){background:linear-gradient(160deg,var(--em3),var(--em2))}
+.st:nth-child(3){background:linear-gradient(160deg,var(--cream),#efdfb8);color:var(--em)}
+.st svg{width:26px;height:26px}
+.st b{display:block;font-size:17px;margin-top:2px}
+.st span{font-size:11px;opacity:.8}
+.bar{height:10px;border-radius:9px;background:var(--track);overflow:hidden;margin:0 2px 12px}
+.bar i{display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,var(--gold2),var(--gold),var(--cream));transition:width .8s cubic-bezier(.2,.8,.2,1)}
+.panel{background:linear-gradient(160deg,var(--pn1),var(--pn2));border:1px solid var(--line);border-radius:22px;padding:14px;margin-bottom:12px;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.dayinfo{text-align:center;font-size:13px;color:var(--dim);margin-bottom:10px}
+.scene{perspective:900px;height:150px;margin-bottom:12px;position:relative}
+.card3d{position:relative;height:100%;transition:transform .85s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d;cursor:pointer}
+.card3d.flipped{transform:rotateY(180deg)}
+.card3d.shake{animation:shake .55s ease-in-out}
+@keyframes shake{20%{transform:rotate(-4deg) scale(1.03)}40%{transform:rotate(4deg) scale(1.03)}60%{transform:rotate(-3deg)}80%{transform:rotate(3deg)}}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.front{background:linear-gradient(145deg,var(--em2),var(--em));border:2px solid var(--gold)}
+.front svg{width:62px;height:62px}
+.front small{color:var(--gold);font-size:13px;font-weight:600}
+.back{transform:rotateY(180deg);background:linear-gradient(145deg,var(--gold),var(--gold2));color:var(--ink)}
+.back small{font-weight:700;letter-spacing:.5px;opacity:.75}
+#res{font-size:50px;font-weight:900;line-height:1}
+#flip{width:100%;padding:15px;font-size:17px;font-weight:800;border-radius:16px;background:linear-gradient(180deg,var(--gold),var(--gold2));color:var(--ink);box-shadow:0 5px 0 #9b6e0f,0 10px 16px rgba(0,0,0,.3);transition:transform .12s,box-shadow .12s,opacity .2s}
+#flip:active:not(:disabled){transform:translateY(4px);box-shadow:0 1px 0 #9b6e0f}
+#flip:disabled{opacity:.5;box-shadow:none;cursor:default;background:var(--em3);color:var(--cream)}
+#msg{text-align:center;font-size:13px;color:var(--hl);margin-top:10px;min-height:16px}
+.btn2{background:rgba(244,192,78,.14);color:var(--hl);border:1px solid rgba(244,192,78,.4);border-radius:12px;padding:8px 12px;font-size:13px;font-weight:600}
+.btn2:active{transform:scale(.96)}
+.sm{font-size:12px;color:var(--dim)}
+.coin{position:absolute;top:-10px;width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff3c4,var(--gold) 55%,var(--gold2));border:1px solid var(--gold2);animation:drop 1.4s ease-in forwards;pointer-events:none;z-index:5}
+@keyframes drop{to{transform:translateY(190px) rotate(300deg);opacity:0}}
+.mon{border-radius:20px;margin-bottom:12px;padding:12px;border:1px solid var(--line);position:relative;overflow:hidden;background:linear-gradient(160deg,var(--mon1),var(--mon2))}
+.mon::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px}
+.mon.m0::before{background:var(--gold)}.mon.m1::before{background:var(--cream)}.mon.m2::before{background:var(--em3)}
+.mh{display:flex;justify-content:space-between;align-items:center;margin:0 0 8px 6px}
+.mh h3{margin:0;font-size:15px;color:var(--hl)}
+.mh span{font-size:12px;font-weight:700;padding:3px 9px;border-radius:20px;background:rgba(244,192,78,.16);color:var(--hl)}
+.g{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.h{font-size:10px;text-align:center;color:var(--dim);font-weight:700}
+.h:first-child{color:var(--hl)}
+.c{aspect-ratio:1;border-radius:10px;font-size:9px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15;transition:transform .15s;border:1px solid transparent}
+.c b{font-size:12px}
+.c.r0{background:var(--r0)}
+.c.r1{background:var(--r1)}
+.c.sun b{color:var(--hl)}
+.c.off{background:none}
+.c.done{position:relative;background:rgba(220,45,65,.15);border:1px solid rgba(255,65,85,.65);color:#ff5268;font-weight:800;box-shadow:0 2px 5px rgba(0,0,0,.18)}.c.done::after{content:"✕";position:absolute;right:3px;top:1px;font-size:10px;color:#ff4058;font-weight:900}.c.done b,.c.done span{color:#ff6578}
+.c.done b,.c.done.sun b{color:#ff6578}.c.done.holiday{background:rgba(220,45,65,.15);border-color:rgba(255,65,85,.65)}.c.done.holiday .holiday-name{color:#ff6578}
+.c.miss{background:var(--missbg);border:1px dashed var(--gold);cursor:pointer;color:var(--tx)}
+.c.miss:active{transform:scale(.9)}
+.c.today{border:2px solid var(--gold);animation:pulse 1.8s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 4px rgba(244,192,78,.3)}}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#flip{font-size:16px}
+#add{width:100%;padding:15px;font-size:16px;font-weight:800;border-radius:16px;background:linear-gradient(180deg,var(--cream),#efdfb8);color:var(--em);box-shadow:0 5px 0 #b3a272,0 10px 16px rgba(0,0,0,.3);transition:transform .12s,box-shadow .12s,opacity .2s}
+#add:active:not(:disabled){transform:translateY(4px);box-shadow:0 1px 0 #b3a272}
+#add:disabled{opacity:.45;box-shadow:none;cursor:default;background:var(--em3);color:var(--cream)}
+#add:not(:disabled){animation:glow 1.6s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 5px 0 #b3a272,0 0 0 5px rgba(255,246,223,.28)}}
+.nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.ttl{text-align:center;font-size:20px;font-weight:800;color:var(--hl)}
+.ttl small{display:block;font-size:11px;color:var(--dim);font-weight:600}
+.arr{width:46px;height:46px;border-radius:50%;background:linear-gradient(145deg,var(--gold),var(--gold2));color:var(--ink);font-size:28px;font-weight:800;line-height:1;box-shadow:0 3px 0 #9b6e0f;transition:transform .12s,opacity .2s}
+.arr:active:not(:disabled){transform:translateY(3px);box-shadow:none}
+.arr:disabled{opacity:.28;cursor:default}
+.dots{display:flex;justify-content:center;gap:6px;margin-bottom:10px}
+.dots i{width:8px;height:8px;border-radius:50%;background:var(--track);transition:all .25s;cursor:pointer}
+.dots i.on{width:22px;border-radius:6px;background:var(--gold)}
+.book{perspective:1100px;overflow:hidden}
+.book .mon{margin:0}
+.page.fr{animation:pgR .5s cubic-bezier(.2,.8,.2,1)}
+.page.fl{animation:pgL .5s cubic-bezier(.2,.8,.2,1)}
+@keyframes pgR{from{transform:rotateY(-70deg) translateX(40px);opacity:0}to{transform:none;opacity:1}}
+@keyframes pgL{from{transform:rotateY(70deg) translateX(-40px);opacity:0}to{transform:none;opacity:1}}
+.c.pend{background:rgba(244,192,78,.2);border:2px dashed var(--gold);cursor:pointer}
+.c.tap:active{transform:scale(.9)}
+.c.sel{box-shadow:0 0 0 3px var(--cream)}
+.hl{color:var(--hl)}
+.tbtn{position:absolute;top:8px;right:8px;width:34px;height:34px;border-radius:50%;background:rgba(255,246,223,.15);color:#fff6df;font-size:16px;z-index:3}
+.phead{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;gap:8px}
+.badge{background:var(--gold);color:var(--ink);font-weight:800;border-radius:20px;padding:2px 10px;font-size:12px}
+.plist{max-height:250px;overflow-y:auto;margin-top:10px;border-radius:14px}
+.prow{display:flex;align-items:center;gap:8px;padding:8px 10px;font-size:13px}
+.prow:nth-child(odd){background:var(--row1)}.prow:nth-child(even){background:var(--row2)}
+.prow>div{flex:1}
+.tag{font-size:11px;padding:2px 8px;border-radius:20px;background:var(--line);white-space:nowrap}
+.dream{display:flex;gap:12px;align-items:center}
+.dimg{width:92px;height:92px;border-radius:16px;object-fit:cover;flex:none;border:2px solid var(--gold);background:var(--em2)}
+.fld{width:100%;font:inherit;padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--inp);color:var(--tx);margin-bottom:8px}
+.seg{display:flex;gap:4px}.seg button{padding:7px 10px;border-radius:10px;background:var(--line);color:var(--tx);font-weight:700;font-size:13px}.seg button.on{background:var(--gold);color:var(--ink)}
+.srow{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:14px}
+.c.paus{background:var(--r1);border:1px dashed var(--dim);cursor:pointer;color:var(--tx)}
+.tools{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:8px}
+.wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;border-radius:14px;overflow:hidden}
+th{background:var(--gold);color:var(--ink);padding:8px 6px;text-align:left;font-weight:800}
+td{padding:9px 6px}
+tbody tr:nth-child(odd){background:var(--row1)}
+tbody tr:nth-child(even){background:var(--row2)}
+th:last-child,td:last-child{text-align:right}
+.pill{display:inline-block;background:var(--gold);color:var(--ink);font-weight:800;border-radius:20px;padding:2px 10px}
+.dn{color:var(--hl);font-weight:700}
+.foot{text-align:center;padding:14px;border-radius:20px;background:linear-gradient(135deg,var(--cream),#efdfb8);color:var(--em);font-size:14px;font-weight:700;margin-bottom:12px}
+.foot svg{width:54px;display:block;margin:0 auto 4px}
+input[type=date]{font:inherit;padding:7px;border-radius:10px;border:1px solid var(--line);background:var(--inp);color:var(--tx)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.st b{font-variant-numeric:tabular-nums}.st.flip-update b{animation:counterFlip .55s cubic-bezier(.2,.8,.2,1)}@keyframes counterFlip{0%{transform:rotateX(0)}45%{transform:rotateX(-90deg);opacity:.25}100%{transform:rotateX(0);opacity:1}}.c.holiday{outline:1px solid #58b8ff;background:rgba(64,160,255,.13)}.c.holiday b{color:#70c4ff}.c.holiday-national{outline-color:#ff8a65;background:rgba(255,100,70,.15)}.c.holiday-national b,.c.holiday-national .holiday-name{color:#ff9b7c}.c.holiday-state{outline-color:#d4a4ff;background:rgba(180,120,255,.15)}.c.holiday-state b,.c.holiday-state .holiday-name{color:#d8b2ff}.c.holiday-festival{outline-color:#f4c04e;background:rgba(244,192,78,.14)}.c.holiday-festival b,.c.holiday-festival .holiday-name{color:#f4c04e}.holiday-name{font-size:7px;line-height:1.05;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#70c4ff}.upgrade-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.upgrade-card{border:1px solid var(--line);border-radius:14px;padding:10px;background:var(--r0)}.upgrade-card b{display:block;font-size:16px;color:var(--hl)}.upgrade-card small{font-size:11px;color:var(--dim)}.upgrade-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px}.upgrade-row .fld{flex:1;min-width:110px;margin:0}.upgrade-title{font-weight:800;color:var(--hl);margin-bottom:8px}.danger-btn{background:rgba(255,64,88,.13);border:1px solid rgba(255,64,88,.45);color:#ff7184}#lockScreen{position:fixed;inset:0;z-index:9999;background:#03150f;display:flex;align-items:center;justify-content:center;padding:24px}#lockScreen .lockbox{width:100%;max-width:360px;text-align:center;background:#0b3025;border:1px solid #d7aa42;border-radius:24px;padding:24px;color:#fff6df}@media(max-width:360px){.upgrade-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <button class="tbtn" id="tt" aria-label="Theme">🌙</button>
+  <div style="flex:1">
+    <h1>365 Saving<br>Challenge</h1>
+    <p>Flip daily. Save consistently.<br>Small savings, bigger dreams ✨</p>
+  </div>
+  <svg class="pig bob" viewBox="0 0 120 100" aria-hidden="true">
+    <circle class="fall" cx="58" cy="10" r="9" fill="#fff6df" stroke="#d99a1f" stroke-width="2"/>
+    <text class="fall" x="58" y="14" font-size="11" font-weight="700" text-anchor="middle" fill="#8a5d00">₹</text>
+    <rect x="30" y="76" width="12" height="16" rx="4" fill="#d99a1f"/><rect x="72" y="76" width="12" height="16" rx="4" fill="#d99a1f"/>
+    <path d="M20 52q-14-4-10-16q6 2 12 10z" fill="#d99a1f"/>
+    <ellipse cx="58" cy="60" rx="42" ry="30" fill="#f4c04e"/>
+    <path d="M42 34l8-12l10 10z" fill="#d99a1f"/>
+    <ellipse cx="102" cy="62" rx="11" ry="9" fill="#d99a1f"/><circle cx="99" cy="62" r="1.8" fill="#3a2a00"/><circle cx="106" cy="62" r="1.8" fill="#3a2a00"/>
+    <circle cx="90" cy="50" r="3.2" fill="#3a2a00"/>
+    <rect x="46" y="32" width="26" height="5" rx="2.5" fill="#3a2a00"/>
+    <ellipse cx="50" cy="62" rx="14" ry="10" fill="#fff6df" opacity=".25"/>
+  </svg>
+</div>
+<div class="panel" style="padding:10px 12px;margin-top:10px"><div class="upgrade-row" style="margin:0"><label class="sm">Challenge year</label><select id="yearSelect" class="fld" style="width:auto;flex:1;margin:0"></select><label class="sm">Target</label><select id="targetSelect" class="fld" style="width:auto;flex:1;margin:0"><option value="10000">₹10,000</option><option value="50000">₹50,000</option><option value="100000">₹1,00,000</option><option value="0">Year maximum</option><option value="custom">Custom</option></select><input id="customTarget" class="fld" type="number" min="1" max="100000000" placeholder="Custom ₹" style="width:100px;margin:0;display:none"></div></div>
+<div class="stats">
+  <div class="st">
+    <svg viewBox="0 0 32 32"><ellipse cx="16" cy="24" rx="11" ry="5" fill="#8a5d00"/><ellipse cx="16" cy="21" rx="11" ry="5" fill="#fff6df"/><ellipse cx="16" cy="16" rx="11" ry="5" fill="#8a5d00"/><ellipse cx="16" cy="13" rx="11" ry="5" fill="#fff6df"/><ellipse cx="16" cy="9" rx="11" ry="5" fill="#3a2a00"/><ellipse cx="16" cy="7" rx="11" ry="5" fill="#f4c04e" stroke="#3a2a00"/></svg>
+    <b id="tot">₹0</b><span>Total Saved</span>
+  </div>
+  <div class="st">
+    <svg viewBox="0 0 32 32"><rect x="4" y="6" width="24" height="22" rx="4" fill="#f4c04e"/><rect x="4" y="6" width="24" height="7" rx="4" fill="#fff6df"/><rect x="9" y="3" width="3" height="6" rx="1.5" fill="#fff6df"/><rect x="20" y="3" width="3" height="6" rx="1.5" fill="#fff6df"/><path d="M10 20l4 4l8-8" stroke="#0a3a2c" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <b id="cnt">0/365</b><span>Days Completed</span>
+  </div>
+  <div class="st">
+    <svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="13" fill="#0a3a2c"/><circle cx="16" cy="16" r="9" fill="#fff6df"/><circle cx="16" cy="16" r="5" fill="#d99a1f"/><circle cx="16" cy="16" r="2" fill="#0a3a2c"/></svg>
+    <b id="left">₹66,795</b><span>Remaining</span>
+  </div>
+</div>
+<div class="bar"><i id="pbar"></i></div>
+
+<div class="panel">
+  <div class="dayinfo" id="todayInfo"></div>
+  <div style="text-align:center;margin-bottom:8px"><button class="btn2" id="back" style="display:none">↩ Back to today</button></div>
+  <div class="scene" id="scene">
+    <div class="card3d" id="card3d">
+      <div class="face front">
+        <svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="29" fill="#f4c04e" stroke="#d99a1f" stroke-width="3"/><circle cx="32" cy="32" r="22" fill="none" stroke="#d99a1f" stroke-width="2" stroke-dasharray="3 3"/><text x="32" y="43" font-size="30" font-weight="800" text-anchor="middle" fill="#8a5d00">₹</text></svg>
+        <small id="fronttxt">Tap to reveal</small>
+      </div>
+      <div class="face back"><small>SAVE THIS AMOUNT</small><div id="res">₹0</div></div>
+    </div>
+  </div>
+  <div class="btns"><button id="flip">🎴 Flip Card</button><button id="add" disabled>➕ Add Saving</button></div>
+  <div id="msg"></div>
+</div>
+
+<div class="panel">
+  <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+    <button class="btn2" id="notif">🔔 Enable Reminder</button>
+    <button class="btn2" id="test">🧪 Test (10 sec)</button>
+    <span class="sm" id="nstat"></span>
+  </div>
+  <div class="sm" id="note" style="margin-top:8px">Reminder delivery depends on Android notification permission and settings.</div>
+</div>
+
+<div class="panel">
+  <div class="nav"><button class="arr" id="prev" aria-label="Previous month">‹</button><div class="ttl" id="mtitle"></div><button class="arr" id="next" aria-label="Next month">›</button></div>
+  <div class="tools"><button class="btn2" id="gotoday">📍 Today</button><span class="sm">Tap a missed day</span></div>
+  <div class="dots" id="dots"></div>
+  <div class="book" id="book"></div>
+</div>
+
+<div class="panel">
+  <div class="phead"><b class="hl">📒 Saving History</b><select id="hm" class="fld" style="width:auto;margin:0;padding:6px"></select></div><div class="sm" id="hsum"></div>
+  <div class="wrap" style="margin-top:8px"><table><thead><tr><th>Day</th><th>Date</th><th>Rs</th></tr></thead><tbody id="hist"></tbody></table></div>
+</div>
+
+<div class="foot">
+  <svg viewBox="0 0 64 56"><rect x="4" y="12" width="56" height="40" rx="9" fill="#0a3a2c"/><rect x="4" y="12" width="56" height="12" rx="6" fill="#14634a"/><rect x="40" y="28" width="22" height="14" rx="6" fill="#f4c04e"/><circle cx="48" cy="35" r="3" fill="#0a3a2c"/><circle cx="20" cy="8" r="7" fill="#f4c04e" stroke="#d99a1f" stroke-width="2"/></svg>
+  Every saving brings you closer to your dream 💪
+</div>
+
+<div class="panel">
+  <div class="phead"><b class="hl">🔁 Pause & Catch-up</b><span class="badge" id="pcount">0</span></div>
+  <div class="sm" id="pstat" style="margin-bottom:8px"></div>
+  <button class="btn2" id="pause">⏸ Pause</button>
+  <div class="plist" id="plist"></div>
+</div>
+
+<div class="panel">
+  <div class="phead"><b class="hl">🌟 My Dream</b></div>
+  <div id="dreamBox"></div>
+</div>
+
+<div class="panel" id="settingsPanel">
+  <b class="hl">⚙️ Settings</b>
+  <div class="srow"><span>Theme</span><div class="seg" id="segTheme"><button data-v="dark">🌙 Dark</button><button data-v="light">☀️ Light</button></div></div>
+  <div class="srow"><span>Text size</span><div class="seg" id="segZoom"><button data-v="0.9">A-</button><button data-v="1">A</button><button data-v="1.12">A+</button><button data-v="1.25">A++</button></div></div>
+  <div class="srow"><span>Language</span><select class="fld" id="languageSelect" style="width:auto;max-width:190px;margin:0"><option value="en">English</option><option value="hi">हिन्दी</option><option value="hinglish">Hinglish</option><option value="or">ଓଡ଼ିଆ</option><option value="bn">বাংলা</option><option value="ta">தமிழ்</option><option value="te">తెలుగు</option><option value="pa">ਪੰਜਾਬੀ</option></select></div>
+</div>
+
+<div class="panel" id="analyticsPanel"><div class="phead"><b class="hl">📊 Statistics & Progress</b><span class="badge" id="targetProgress">0%</span></div><div class="upgrade-grid"><div class="upgrade-card"><small>Today</small><b id="todayTotal">₹0</b></div><div class="upgrade-card"><small>Daily average</small><b id="avgDaily">₹0</b></div><div class="upgrade-card"><small>This week</small><b id="weekTotal">₹0</b></div><div class="upgrade-card"><small>This month</small><b id="monthTotal">₹0</b></div><div class="upgrade-card"><small>Target remaining</small><b id="targetRemaining">₹10,000</b></div></div><div class="upgrade-row"><button class="btn2" id="exportCsv">⬇ Excel Report</button><button class="btn2" id="exportPdf">⬇ PDF Report</button></div><p class="sm">Excel-compatible report and PDF print / Save as PDF.</p></div>
+<div class="panel" id="dataPanel"><div class="upgrade-title">🛡️ Backup & Restore</div><div class="sm">Save a backup file and restore it on this or another phone.</div><div class="upgrade-row"><button class="btn2" id="backupBtn">⬇ Download Backup</button><label class="btn2" for="restoreFile">⬆ Restore Backup</label><input type="file" id="restoreFile" accept="application/json,.json" hidden></div></div>
+<div class="panel" id="securityPanel"><div class="upgrade-title">🔐 App Lock (PIN)</div><div class="sm" id="pinStatus">PIN lock is off.</div><div class="upgrade-row"><input class="fld" id="pinInput" type="password" inputmode="numeric" maxlength="6" placeholder="4–6 digit PIN"><button class="btn2" id="setPin">Set / Change PIN</button><button class="btn2 danger-btn" id="removePin">Remove PIN</button></div></div>
+<div class="panel"><div class="upgrade-title">⏰ Reminder Time</div><div class="upgrade-row"><input class="fld" id="reminderTime" type="time" value="16:00"><button class="btn2" id="saveReminder">Save reminder time</button></div></div>
+<div class="panel" id="holidayLegend"><div class="upgrade-title">🗓️ Indian & Odisha Calendar</div><div class="sm">Blue = listed observance · Red cross = saving recorded · Gold border = today. Some lunar festival dates are indicative and should be verified against the official local holiday calendar. Lunar festival dates are indicative and must be checked against the official state holiday list and local Panchang each year.</div><div class="upgrade-row"><span class="tag" style="color:#70c4ff">● Holiday / Festival</span><span class="tag" style="color:#ff6578">✕ Saved day</span><span class="tag">◎ Today</span></div></div>
+<div class="panel">
+  <div class="sm">Testing: change the date (optional). Leave blank to use today.</div>
+  <div style="margin-top:8px"><input type="date" id="fake" min="2027-01-01" max="2040-12-31">
+  <button class="btn2" id="reset" style="margin-left:6px">Reset all</button></div>
+</div>
+
+<script>
+let YEAR=+(localStorage.getItem("save365_active_year")||2027);const KEY="save365_v1_"+YEAR;const DAYS=(new Date(YEAR,1,29).getMonth()===1)?366:365;const MAX_TOTAL=DAYS*(DAYS+1)/2;
+const MN=["January","February","March","April","May","June","July","August","September","October","November","December"];
+let S={flips:{},added:{}};
+try{const r=localStorage.getItem(KEY);if(r)S=JSON.parse(r)}catch(e){}
+if(YEAR===2027&&!localStorage.getItem(KEY)&&localStorage.getItem("save365_v1")){try{S=JSON.parse(localStorage.getItem("save365_v1"));localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+if(!S.flips)S.flips={};
+if(!S.added){S.added={};for(const k in S.flips)S.added[k]=1}
+if(!S.pauses)S.pauses=[];
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+const $=id=>document.getElementById(id);
+const pad=n=>String(n).padStart(2,"0");
+let busy=false,shown=0,sel=null,viewM=0,histM=-1;
+function now(){const f=$("fake").value;if(f){const[y,m,d]=f.split("-").map(Number);return new Date(y,m-1,d,12)}return new Date()}
+function dayNum(d){return Math.round((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-Date.UTC(YEAR,0,1))/864e5)+1}
+function dateOf(n){return new Date(YEAR,0,n)}
+const MONTHS={en:MN,hi:['जनवरी','फ़रवरी','मार्च','अप्रैल','मई','जून','जुलाई','अगस्त','सितंबर','अक्टूबर','नवंबर','दिसंबर'],hinglish:MN,or:['ଜାନୁଆରୀ','ଫେବୃଆରୀ','ମାର୍ଚ୍ଚ','ଏପ୍ରିଲ','ମେ','ଜୁନ','ଜୁଲାଇ','ଅଗଷ୍ଟ','ସେପ୍ଟେମ୍ବର','ଅକ୍ଟୋବର','ନଭେମ୍ବର','ଡିସେମ୍ବର'],bn:['জানুয়ারি','ফেব্রুয়ারি','মার্চ','এপ্রিল','মে','জুন','জুলাই','আগস্ট','সেপ্টেম্বর','অক্টোবর','নভেম্বর','ডিসেম্বর'],ta:['ஜனவரி','பிப்ரவரி','மார்ச்','ஏப்ரல்','மே','ஜூன்','ஜூலை','ஆகஸ்ட்','செப்டம்பர்','அக்டோபர்','நவம்பர்','டிசம்பர்'],te:['జనవరి','ఫిబ్రవరి','మార్చి','ఏప్రిల్','మే','జూన్','జూలై','ఆగస్టు','సెప్టెంబర్','అక్టోబర్','నవంబర్','డిసెంబర్'],pa:['ਜਨਵਰੀ','ਫਰਵਰੀ','ਮਾਰਚ','ਅਪ੍ਰੈਲ','ਮਈ','ਜੂਨ','ਜੁਲਾਈ','ਅਗਸਤ','ਸਤੰਬਰ','ਅਕਤੂਬਰ','ਨਵੰਬਰ','ਦਸੰਬਰ']};
+const WEEKDAYS={en:['S','M','T','W','T','F','S'],hi:['र','सो','मं','बु','गु','शु','श'],hinglish:['S','M','T','W','T','F','S'],or:['ର','ସୋ','ମ','ବୁ','ଗୁ','ଶୁ','ଶ'],bn:['র','সো','ম','বু','বৃ','শু','শ'],ta:['ஞா','தி','செ','பு','வி','வெ','ச'],te:['ఆ','సో','మం','బు','గు','శు','శ'],pa:['ਐ','ਸੋ','ਮੰ','ਬੁੱ','ਵੀ','ਸ਼ੁੱ','ਸ਼']};
+function monthNames(){return MONTHS[S.language||'en']||MN}function fmt(d){return pad(d.getDate())+" "+(monthNames()[d.getMonth()]||MN[d.getMonth()]).slice(0,3)+" "+d.getFullYear()}
+function today(){const t=dayNum(now());return(t>=1&&t<=DAYS)?t:null}
+function activeDay(){return sel||today()}
+function doFlip(n){
+  if(S.flips[n])return null;
+  const u=new Set(Object.values(S.flips)),pool=[];
+  for(let i=1;i<=DAYS;i++)if(!u.has(i))pool.push(i);
+  const a=pool[Math.floor(Math.random()*pool.length)];
+  S.flips[n]=a;save();cancelDay(n);return a;
+}
+function addedDays(){return Object.keys(S.added).filter(k=>S.flips[k]).map(Number)}
+function countTo(el,to){
+  const from=shown;shown=to;const t0=performance.now();
+  (function f(t){const k=Math.min(1,(t-t0)/600),v=Math.round(from+(to-from)*(1-Math.pow(1-k,3)));el.textContent="₹"+v.toLocaleString("en-IN");if(k<1)requestAnimationFrame(f)})(t0);
+}
+function burst(){
+  const sc=$("scene");
+  for(let i=0;i<16;i++){
+    const c=document.createElement("div");c.className="coin";
+    c.style.left=(5+Math.random()*90)+"%";c.style.animationDelay=(Math.random()*.4)+"s";
+    sc.appendChild(c);setTimeout(()=>c.remove(),1900);
+  }
+}
+function render(){
+  const t=today(),d=now(),fl=S.flips,ad=S.added;
+  if(sel===t)sel=null;
+  const days=addedDays(),sum=days.reduce((x,k)=>x+fl[k],0),cnt=days.length;
+  const past=Math.min(dayNum(d)-1,DAYS),pausedNow=t!==null&&isPaused(t);
+  if(sum!==shown)countTo($("tot"),sum);
+  $("cnt").textContent=cnt+"/"+DAYS;
+  $("left").textContent="₹"+(MAX_TOTAL-sum).toLocaleString("en-IN");
+  $("pbar").style.width=(cnt/DAYS*100)+"%";
+  const b=$("flip"),ab=$("add"),card=$("card3d"),a=activeDay();
+  $("back").style.display=(sel&&sel!==t)?"inline-block":"none";
+  if(!busy){
+    if(a===null){
+      b.disabled=true;ab.disabled=true;b.textContent="🎴 Flip Card";ab.textContent="➕ Add Saving";
+      $("todayInfo").textContent=dayNum(d)<1?"Challenge starts on 1 January "+YEAR+" ("+(1-dayNum(d))+" days remaining)":"Challenge completed 🎉";
+      $("fronttxt").textContent="Starting soon";card.classList.remove("flipped");$("msg").textContent="";
+    }else{
+      $("todayInfo").textContent=(sel?"Selected day: ":"Today: ")+"Day "+a+" • "+fmt(dateOf(a));
+      if(fl[a]){
+        b.disabled=true;b.textContent="✅ Card revealed";$("res").textContent="₹"+fl[a];card.classList.add("flipped");
+        if(ad[a]){ab.disabled=true;ab.textContent="✅ Added";$("msg").textContent="₹"+fl[a]+" has been recorded in the calendar"}
+        else{ab.disabled=false;ab.textContent="➕ Add Saving ₹"+fl[a];$("msg").textContent="Save ₹"+fl[a]+" and then tap Add Saving"}
+      }else{
+        const blk=!sel&&a===t&&pausedNow;b.disabled=blk;b.textContent=blk?"⏸ Pause is active":"🎴 Flip Card";ab.disabled=true;ab.textContent="➕ Add Saving";
+        card.classList.remove("flipped");$("fronttxt").textContent=blk?"Pause is active":"Tap to reveal";$("msg").textContent=blk?"Resume or choose a missed day from the catch-up list":"";
+      }
+    }
+  }
+  // ---- single month page ----
+  const m=viewM,first=new Date(YEAR,m,1),dim=new Date(YEAR,m+1,0).getDate(),off=first.getDay();
+  let ms=0,mc=0;
+  for(let day=1;day<=dim;day++){const n=dayNum(new Date(YEAR,m,day));if(fl[n]&&ad[n]){ms+=fl[n];mc++}}
+  let h='<div class="page mon m'+(m%3)+'"><div class="mh"><h3>₹'+ms.toLocaleString("en-IN")+' saved</h3><span>'+mc+' days</span></div><div class="g">';
+  (WEEKDAYS[S.language||'en']||WEEKDAYS.en).forEach(x=>h+='<div class="h">'+x+'</div>');
+  for(let i=0;i<off;i++)h+='<div class="c off"></div>';
+  for(let day=1;day<=dim;day++){
+    const n=dayNum(new Date(YEAR,m,day)),row=Math.floor((off+day-1)/7)%2,sun=(off+day-1)%7===0;
+    let cls="c r"+row+(sun?" sun":""),inner='<b>'+day+'</b>';
+    if(fl[n]&&ad[n]){cls+=" done";inner+='<span>₹'+fl[n]+'</span>'}
+    else if(fl[n]){cls+=" pend tap";inner+='<span>⏳ add</span>'}
+    else if(n<=past||(n===t&&pausedNow)){if(isPaused(n)){cls+=" paus tap";inner+='<span>⏸</span>'}else{cls+=" miss tap";inner+='<span>flip</span>'}}
+    const holidayDate=new Date(YEAR,m,day),holiday=holidayFor(holidayDate);if(holiday){cls+=' holiday holiday-'+holidayTypeFor(holidayDate);inner+='<span class="holiday-name" title="'+esc(holiday)+'">'+esc(holiday.slice(0,12))+'</span>'}
+    if(n===t)cls+=" today";
+    if(n===sel)cls+=" sel";
+    h+='<div class="'+cls+'" data-n="'+n+'">'+inner+'</div>';
+  }
+  h+='</div></div>';
+  $("book").innerHTML=h;
+  $("mtitle").innerHTML=MN[m]+' '+YEAR+'<small>Month '+(m+1)+'/12 • swipe or use ‹ ›</small>';
+  $("prev").disabled=m===0;$("next").disabled=m===11;
+  $("dots").innerHTML=Array.from({length:12},(_,i)=>'<i data-m="'+i+'" class="'+(i===m?'on':'')+'"></i>').join("");
+  // ---- history (sirf added) ----
+  const ks=days.filter(n=>histM<0||dateOf(n).getMonth()===histM).sort((x,y)=>y-x);
+  $("hist").innerHTML=ks.length?ks.map(n=>'<tr><td class="dn">Day '+n+'</td><td>'+fmt(dateOf(n))+'</td><td><span class="pill">₹'+fl[n]+'</span> <button class="btn2 edit-saving" data-n="'+n+'" style="padding:4px 7px">✎</button></td></tr>').join(""):'<tr><td colspan="3" class="sm" style="padding:12px">No savings have been added yet</td></tr>';
+  renderExtra();$("nstat").textContent=S.notif&&(LN||(("Notification" in window)&&Notification.permission==="granted"))?"✅ ON ("+(S.reminderTime||"16:00")+")":"";
+}
+function goM(m){
+  m=Math.max(0,Math.min(11,m));if(m===viewM)return;
+  const dir=m>viewM?"fr":"fl";viewM=m;render();
+  const p=$("book").firstElementChild;if(p)p.classList.add(dir);
+}
+function startFlip(){
+  const a=activeDay();if(a===null||S.flips[a]||busy)return;if(!sel&&a===today()&&isPaused(a))return;
+  busy=true;$("flip").disabled=true;
+  const card=$("card3d");card.classList.add("shake");
+  setTimeout(()=>{
+    card.classList.remove("shake");
+    const r=doFlip(a);$("res").textContent="₹"+r;
+    card.classList.add("flipped");burst();$("msg").textContent="₹"+r+" save this amount, then tap Add Saving";
+    setTimeout(()=>{busy=false;render()},900);
+  },550);
+}
+function doAdd(){
+  const a=activeDay();if(a===null||!S.flips[a]||S.added[a]||busy)return;
+  S.added[a]=1;save();
+  const amt=S.flips[a];
+  sel=null;viewM=dateOf(a).getMonth();burst();render();
+  $("msg").textContent="✅ Day "+a+": ₹"+amt+" has been added to your calendar";
+}
+$("flip").onclick=startFlip;
+$("scene").onclick=startFlip;
+$("add").onclick=doAdd;
+$("back").onclick=()=>{sel=null;render()};
+$("prev").onclick=()=>goM(viewM-1);
+$("next").onclick=()=>goM(viewM+1);
+$("dots").onclick=e=>{const i=e.target.closest("i");if(i)goM(+i.dataset.m)};
+$("book").onclick=e=>{
+  const c=e.target.closest(".c.tap");if(!c||busy)return;
+  sel=+c.dataset.n;render();window.scrollTo({top:0,behavior:"smooth"});
+};
+let tx=0,ty=0;
+$("book").addEventListener("touchstart",e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
+$("book").addEventListener("touchend",e=>{
+  const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;
+  if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5)goM(viewM+(dx<0?1:-1));
+},{passive:true});
+$("fake").onchange=()=>{sel=null;const t=today();viewM=t?dateOf(t).getMonth():0;render()};
+$("reset").onclick=()=>{if(confirm("This will delete all saved records for the selected year. Continue?")){S={flips:{},added:{},pauses:[],theme:S.theme,zoom:S.zoom,dream:S.dream,notif:S.notif,target:S.target,language:S.language,pinHash:S.pinHash,reminderTime:S.reminderTime};save();shown=0;sel=null;$("msg").textContent="";render()}};
+{const t0=today();viewM=t0?dateOf(t0).getMonth():0}
+
+
+// ===== Pause, Sapna, Settings =====
+function isPaused(n){const t=dayNum(now());return S.pauses.some(r=>n>=r.from&&n<=(r.to===null?t:r.to))}
+function openPause(n){return S.pauses.some(r=>r.to===null&&n>=r.from)}
+const esc=x=>String(x).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const rs=n=>"₹"+n.toLocaleString("en-IN");
+let dreamEdit=false,dtmp=null;
+function applySettings(){
+  document.documentElement.classList.toggle("light",S.theme==="light");
+  document.body.style.zoom=S.zoom||1;
+  $("tt").textContent=S.theme==="light"?"☀️":"🌙";
+  document.querySelectorAll("#segTheme button").forEach(b=>b.classList.toggle("on",b.dataset.v===(S.theme||"dark")));
+  document.querySelectorAll("#segZoom button").forEach(b=>b.classList.toggle("on",+b.dataset.v===(S.zoom||1)));
+  const m=document.querySelector("meta[name=theme-color]");if(m)m.content=S.theme==="light"?"#efe2bd":"#062a20";
+}
+function renderExtra(){
+  const t=today(),past=Math.min(dayNum(now())-1,DAYS),fl=S.flips,list=[];
+  for(let n=1;n<=past;n++)if(!S.added[n])list.push(n);
+  $("pcount").textContent=list.length;
+  const op=S.pauses.find(r=>r.to===null);
+  $("pause").textContent=op?"▶ Resume":"⏸ Pause";
+  $("pause").disabled=!op&&t===null;
+  $("pstat").textContent=op?"⏸ Pause is active (Day "+op.from+" se). Reminders are paused. You can catch up later.":"Pause the challenge whenever needed. Missed days will appear below so you can catch up later.";
+  $("plist").innerHTML=list.length?list.map(n=>{
+    const f=fl[n],tag=f?"⏳ Waiting to add":isPaused(n)?"⏸ Pause":"❌ Miss";
+    return '<div class="prow"><div><b>Day '+n+'</b> <span class="sm">'+fmt(dateOf(n))+'</span></div><span class="tag">'+tag+'</span><button class="btn2 go" data-n="'+n+'">'+(f?"Add Saving":"Flip Card")+'</button></div>';
+  }).join(""):'<div class="sm" style="padding:10px">🎉 No pending days. You are up to date!</div>';
+  const hm=$("hm");
+  if(!hm.options.length){hm.innerHTML='<option value="-1">Saare mahine</option>'+monthNames().map((x,i)=>'<option value="'+i+'">'+x+'</option>').join("");hm.value=histM}
+  const fd=addedDays().filter(n=>histM<0||dateOf(n).getMonth()===histM);
+  $("hsum").textContent=fd.length+" days • "+rs(fd.reduce((x,k)=>x+fl[k],0));
+  if(!dreamEdit)renderDream();
+}
+function renderDream(){
+  const B=$("dreamBox"),D=S.dream,sum=addedDays().reduce((x,k)=>x+S.flips[k],0);
+  if(!D){B.innerHTML='<div class="sm" style="margin-bottom:10px">What are you saving for? Add a name and photo to keep your goal in sight. 💪</div><button class="btn2" id="dnew">➕ Add Dream</button>';return}
+  const img=D.img?'<img class="dimg" src="'+D.img+'" alt="">':'<div class="dimg" style="display:flex;align-items:center;justify-content:center;font-size:40px">🌟</div>';
+  let info;
+  if(D.price>0){const p=Math.min(100,Math.round(sum/D.price*100));info='<div class="bar" style="margin:8px 0 4px"><i style="width:'+p+'%"></i></div><div class="sm">'+(sum>=D.price?"🎉 Dream achieved!":rs(sum)+" / "+rs(D.price)+" ("+p+"%) • "+rs(D.price-sum)+" remaining")+'</div>'+(D.price>MAX_TOTAL?'<div class="sm">Note: yearly maximum challenge total is ₹'+MAX_TOTAL.toLocaleString("en-IN")+'.</div>':'')}
+  else info='<div class="sm" style="margin-top:6px">Saved so far: '+rs(sum)+' ✨</div>';
+  B.innerHTML='<div class="dream">'+img+'<div style="flex:1"><b style="font-size:17px">'+esc(D.name)+'</b>'+info+'</div></div><button class="btn2" id="dedit" style="margin-top:10px">✏️ Edit</button>';
+}
+function openDreamForm(){
+  const D=S.dream||{};dtmp={img:D.img||""};dreamEdit=true;
+  $("dreamBox").innerHTML='<input class="fld" id="dname" maxlength="40" placeholder="Dream name (e.g. New phone)" value="'+esc(D.name||"")+'"><input class="fld" id="dprice" type="number" inputmode="numeric" placeholder="Target price in INR (optional)" value="'+(D.price||"")+'"><div style="display:flex;align-items:center;gap:10px;margin-bottom:10px"><label class="btn2" for="dfile">📷 Choose photo</label><input type="file" id="dfile" accept="image/*" hidden><img id="dprev" class="dimg" style="width:56px;height:56px;'+(dtmp.img?'':'display:none')+'" src="'+dtmp.img+'" alt=""></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn2" id="dsave">💾 Save</button><button class="btn2" id="dcancel">Cancel</button>'+(S.dream?'<button class="btn2" id="ddel">🗑 Delete</button>':'')+'</div>';
+}
+function shrink(file){return new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,640/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);res(c.toDataURL("image/jpeg",.72))};im.onerror=rej;im.src=fr.result};fr.onerror=rej;fr.readAsDataURL(file)})}
+$("dreamBox").onclick=e=>{
+  const id=(e.target.closest("button")||{}).id;
+  if(id==="dnew"||id==="dedit")openDreamForm();
+  else if(id==="dcancel"){dreamEdit=false;renderDream()}
+  else if(id==="ddel"){if(confirm("Delete this dream?")){S.dream=null;save();dreamEdit=false;renderDream()}}
+  else if(id==="dsave"){const name=$("dname").value.trim();if(!name){alert("Enter a dream name");return}
+    S.dream={name:name,price:Math.max(0,+$("dprice").value||0),img:dtmp.img};save();dreamEdit=false;renderDream()}
+};
+$("dreamBox").onchange=async e=>{
+  if(e.target.id!=="dfile"||!e.target.files[0])return;
+  try{dtmp.img=await shrink(e.target.files[0]);const p=$("dprev");p.src=dtmp.img;p.style.display="block"}catch(x){alert("Could not load the photo")}
+};
+$("pause").onclick=()=>{
+  const t=today(),op=S.pauses.find(r=>r.to===null);
+  if(op){op.to=t===null?Math.min(dayNum(now())-1,DAYS):t-1;if(op.to<op.from)S.pauses=S.pauses.filter(r=>r!==op)}
+  else{if(t===null)return;if(!confirm("Start the pause? Reminders will be stopped."))return;S.pauses.push({from:t,to:null})}
+  save();render();scheduleAll();
+};
+$("plist").onclick=e=>{const b=e.target.closest(".go");if(!b)return;sel=+b.dataset.n;viewM=dateOf(sel).getMonth();render();window.scrollTo({top:0,behavior:"smooth"})};
+$("gotoday").onclick=()=>{const t=today();goM(t?dateOf(t).getMonth():0)};
+$("hm").onchange=e=>{histM=+e.target.value;render()};
+$("segTheme").onclick=e=>{const b=e.target.closest("button");if(b){S.theme=b.dataset.v;save();applySettings()}};
+$("segZoom").onclick=e=>{const b=e.target.closest("button");if(b){S.zoom=+b.dataset.v;save();applySettings()}};
+$("tt").onclick=()=>{S.theme=S.theme==="light"?"dark":"light";save();applySettings()};
+applySettings();
+
+// ===== Notifications =====
+const LN=(window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.LocalNotifications)||null;
+function cancelDay(n){if(LN)LN.cancel({notifications:[{id:n}]}).catch(()=>{})}
+async function scheduleAll(){
+  if(!LN)return false;
+  try{
+    let p=await LN.checkPermissions();
+    if(p.display!=="granted")p=await LN.requestPermissions();
+    if(p.display!=="granted")return false;
+    try{await LN.createChannel({id:"daily",name:"Daily Flip Reminder",importance:4,visibility:1})}catch(e){}
+    const pend=await LN.getPending();
+    if(pend.notifications.length)await LN.cancel({notifications:pend.notifications.map(x=>({id:x.id}))});
+    const list=[],t0=Date.now();
+    for(let n=1;n<=DAYS;n++){
+      if(S.flips[n]||isPaused(n)||openPause(n))continue;
+      const rt=(S.reminderTime||"16:00").split(":").map(Number);const at=new Date(YEAR,0,n,rt[0],rt[1],0);
+      if(at.getTime()<=t0)continue;
+      list.push({id:n,title:"💰 Saving Flip Time!",body:"Flip your card – Day "+n+" savings are waiting.",schedule:{at:at,allowWhileIdle:true},channelId:"daily"});
+    }
+    if(list.length)await LN.schedule({notifications:list});
+    return true;
+  }catch(e){return false}
+}
+let lastNotified="";
+function checkNotif(){
+  if(LN||!S.notif||!("Notification" in window)||Notification.permission!=="granted")return;
+  const d=new Date(),key=d.toDateString();
+  const rt=(S.reminderTime||"16:00").split(":").map(Number);if((d.getHours()>rt[0]||(d.getHours()===rt[0]&&d.getMinutes()>=rt[1]))&&lastNotified!==key){
+    const t=dayNum(d);
+    if(t>=1&&t<=DAYS&&!S.flips[t]){lastNotified=key;try{new Notification("💰 Saving Flip Time!",{body:"Flip your card – Day "+t+" savings are waiting."})}catch(e){}}
+  }
+}
+$("notif").onclick=async()=>{
+  if(LN){
+    const ok=await scheduleAll();S.notif=ok;save();render();
+    alert(ok?"Reminder ON ✅ Daily at your selected time (even when the app is closed)":"Permission denied. Enable notifications in Android Settings > Apps > 365 Saving.");
+    return;
+  }
+  if(!("Notification" in window)){alert("Notifications are not supported in this browser.");return}
+  const p=await Notification.requestPermission();
+  S.notif=(p==="granted");save();render();
+};
+$("test").onclick=async()=>{
+  if(!LN){alert("This test works only in the Android APK.");return}
+  try{
+    let p=await LN.requestPermissions();
+    if(p.display!=="granted"){alert("Please allow notification permission.");return}
+    try{await LN.createChannel({id:"daily",name:"Daily Flip Reminder",importance:4,visibility:1})}catch(e){}
+    await LN.schedule({notifications:[{id:9999,title:"Test ✅",body:"Notification kaam kar raha hai!",schedule:{at:new Date(Date.now()+10000),allowWhileIdle:true},channelId:"daily"}]});
+    alert("A test notification will arrive in 10 seconds. You can close the app now.");
+  }catch(e){alert("Error: "+e)}
+};
+setInterval(checkNotif,30000);checkNotif();
+if(LN){
+  $("note").textContent="App band ho tab bhi roz 4 PM reminder aayega (jis din flip na hua ho).";
+  scheduleAll().then(ok=>{if(ok){S.notif=true;save()}render()});
+}
+// ===== Professional Edition: backup, reports, analytics, PIN, languages, multi-year =====
+const HOLIDAYS={
+ '01-01':"New Year's Day",'01-12':'National Youth Day','01-14':'Makar Sankranti / Pongal (date may vary)','01-15':'Pongal (regional)','01-23':'Netaji Jayanti / Parakram Diwas','01-26':'Republic Day',
+ '02-14':'Valentine’s Day (observance)','02-19':'Shivaji Jayanti (regional)','03-08':'International Women’s Day','03-22':'World Water Day','04-01':'Odisha Foundation Day (Utkal Dibasa)','04-14':'Ambedkar Jayanti / Maha Vishuba Sankranti (date may vary)','04-15':'Bengali New Year (regional)','05-01':'Labour Day','05-11':'National Technology Day','06-05':'World Environment Day','06-21':'International Yoga Day','07-01':'National Doctors’ Day','08-15':'Independence Day','08-29':'National Sports Day','09-05':'Teachers’ Day','10-02':'Gandhi Jayanti','10-31':'National Unity Day','11-14':"Children's Day",'11-26':'Constitution Day','12-25':'Christmas Day'
+};
+const YEAR_FESTIVALS={2027:{'03-06':'Maha Shivaratri (indicative)','03-22':'Holi (indicative)','04-07':'Ugadi / Gudi Padwa (indicative)','04-14':'Maha Vishuba Sankranti','06-14':'Raja Parba (Odisha; indicative)','06-15':'Raja Parba (Odisha; indicative)','06-16':'Raja Parba (Odisha; indicative)','07-05':'Rath Yatra (Odisha; indicative—verify)','09-04':'Janmashtami (indicative)','09-15':'Nuakhai (Odisha; indicative—verify)','10-07':'Durga Puja period (indicative)','10-09':'Vijaya Dashami (indicative)','11-04':'Diwali (indicative)'}};
+function holidayFor(d){const k=pad(d.getMonth()+1)+'-'+pad(d.getDate());return (YEAR_FESTIVALS[YEAR]&&YEAR_FESTIVALS[YEAR][k])||HOLIDAYS[k]||''}
+function holidayTypeFor(d){const k=pad(d.getMonth()+1)+'-'+pad(d.getDate());if(YEAR_FESTIVALS[YEAR]&&YEAR_FESTIVALS[YEAR][k])return 'festival';if(k==='04-01'||k==='04-14')return 'state';if(['01-26','08-15','10-02','11-26'].includes(k))return 'national';return 'observance'}
+function rs2(n){return '₹'+Math.round(n).toLocaleString('en-IN')}
+function savedTotal(){return addedDays().reduce((a,n)=>a+(+S.flips[n]||0),0)}
+function targetNow(){return +(S.target||10000)}
+function refreshAnalytics(){const ds=addedDays(),sum=savedTotal(),todayDate=now(),td=today(),todaySum=td&&S.added[td]?+S.flips[td]:0;if($('todayTotal'))$('todayTotal').textContent=rs2(todaySum);const weekStart=new Date(todayDate);weekStart.setDate(todayDate.getDate()-((todayDate.getDay()+6)%7));weekStart.setHours(0,0,0,0);let w=0,m=0;ds.forEach(n=>{const d=dateOf(n);if(d>=weekStart&&d<=todayDate)w+=+S.flips[n];if(d.getMonth()===todayDate.getMonth())m+=+S.flips[n]});$('avgDaily').textContent=rs2(ds.length?sum/ds.length:0);$('weekTotal').textContent=rs2(w);$('monthTotal').textContent=rs2(m);$('targetRemaining').textContent=rs2(Math.max(0,targetNow()-sum));$('targetProgress').textContent=Math.min(100,Math.round(sum/targetNow()*100))+'%'}
+function dl(name,blob){const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1500)}
+function reportRows(){return addedDays().sort((a,b)=>a-b).map(n=>({year:YEAR,day:n,date:YEAR+'-'+pad(dateOf(n).getMonth()+1)+'-'+pad(dateOf(n).getDate()),amount:+S.flips[n]}))}
+$('backupBtn').onclick=()=>{const years={};for(let y=2027;y<=2100;y++){const raw=localStorage.getItem('save365_v1_'+y);if(raw)try{years[y]=JSON.parse(raw)}catch(e){}}years[YEAR]=S;const data={app:'365 Saving Challenge',version:3,activeYear:YEAR,exportedAt:new Date().toISOString(),years};dl('saving365-full-backup.json',new Blob([JSON.stringify(data,null,2)],{type:'application/json'}))};
+$('restoreFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const p=JSON.parse(await f.text());if(p.years&&typeof p.years==='object'){if(!confirm('Restore all years in this backup? Existing records for matching years will be replaced.'))return;for(const [y,r] of Object.entries(p.years)){const yr=+y;if(yr<2027||yr>2100||!r||!r.flips||!r.added)continue;localStorage.setItem('save365_v1_'+yr,JSON.stringify(r))}alert('Multi-year backup restored. Reloading the selected year.');location.reload();return}const r=p.state||p;if(!r||!r.flips||!r.added)throw Error('Invalid backup file');if(p.year&&+p.year!==YEAR)throw Error('This backup belongs to '+p.year+'. Switch to that year before restoring.');if(!confirm('Replace this year current records with the backup?'))return;S=r;save();render();refreshAnalytics();alert('Backup restored.')}catch(x){alert('Restore failed: '+x.message)}e.target.value=''};
+$('exportCsv').onclick=()=>{const rows=reportRows(),body=rows.map(r=>'<tr><td>'+r.year+'</td><td>'+r.day+'</td><td>'+r.date+'</td><td>'+r.amount+'</td></tr>').join('');const html='<!doctype html><html><head><meta charset="utf-8"></head><body><h2>365 Saving Challenge - '+YEAR+'</h2><p>Total saved: '+rs2(savedTotal())+'</p><table border="1"><tr><th>Year</th><th>Day</th><th>Date</th><th>Amount (INR)</th></tr>'+body+'</table></body></html>';dl('saving365-report-'+YEAR+'.xls',new Blob(['\ufeff'+html],{type:'application/vnd.ms-excel;charset=utf-8'}))};
+$('exportPdf').onclick=()=>{const rows=reportRows(),w=window.open('','_blank');if(!w){alert('Allow pop-ups to create the PDF report.');return}const body=rows.map(r=>'<tr><td>'+r.day+'</td><td>'+r.date+'</td><td>'+rs2(r.amount)+'</td></tr>').join('');w.document.write('<html><head><title>Saving Report '+YEAR+'</title><style>body{font:14px Arial;padding:24px;color:#222}h1{color:#07543b}table{width:100%;border-collapse:collapse}td,th{border:1px solid #ccc;padding:8px;text-align:left}th{background:#e8f2ed}</style></head><body><h1>365 Saving Challenge - '+YEAR+'</h1><h2>Total Saved: '+rs2(savedTotal())+'</h2><p>Completed days: '+rows.length+'</p><table><thead><tr><th>Day</th><th>Date</th><th>Amount</th></tr></thead><tbody>'+body+'</tbody></table><script>window.onload=()=>window.print()<\/script></body></html>');w.document.close()};
+// Challenge years 2027–2100 are stored separately on this device.
+const yearSelect=$('yearSelect');for(let y=2027;y<=2100;y++){const o=document.createElement('option');o.value=y;o.textContent=y;yearSelect.appendChild(o)}yearSelect.value=YEAR;yearSelect.onchange=()=>{save();localStorage.setItem('save365_active_year',yearSelect.value);location.reload()};
+$('targetSelect').value=([10000,50000,100000,MAX_TOTAL].includes(+(S.target||10000))?(S.target===MAX_TOTAL?'0':String(S.target||10000)):'custom');$('customTarget').style.display=$('targetSelect').value==='custom'?'block':'none';if($('targetSelect').value==='custom')$('customTarget').value=S.target||'';$('targetSelect').onchange=e=>{const custom=e.target.value==='custom';$('customTarget').style.display=custom?'block':'none';if(!custom){S.target=+e.target.value||MAX_TOTAL;save();refreshAnalytics()}};$('customTarget').onchange=e=>{const v=Math.floor(+$('customTarget').value);if(!Number.isFinite(v)||v<1)return alert('Enter a target greater than zero.');S.target=v;save();refreshAnalytics()};
+// Custom reminder time; Android notification permission is still required.
+$('reminderTime').value=S.reminderTime||'16:00';$('saveReminder').onclick=async()=>{S.reminderTime=$('reminderTime').value||'16:00';save();const ok=await scheduleAll();render();alert(ok?'Reminder schedule updated.':'Time saved. Enable notification permission in Android settings.')};
+// PIN hash is saved instead of the plain PIN. This is a local app lock, not banking-grade security.
+async function pinDigest(pin){const bytes=new TextEncoder().encode('365-saving:'+pin+':'+YEAR),hash=await crypto.subtle.digest('SHA-256',bytes);return Array.from(new Uint8Array(hash)).map(x=>x.toString(16).padStart(2,'0')).join('')}
+$('setPin').onclick=async()=>{const p=$('pinInput').value;if(!/^\d{4,6}$/.test(p))return alert('Enter a 4–6 digit PIN.');S.pinHash=await pinDigest(p);save();$('pinInput').value='';$('pinStatus').textContent='PIN lock is enabled.';alert('PIN enabled. You will need it when reopening the app.')};
+$('removePin').onclick=()=>{if(!S.pinHash)return alert('PIN lock is already off.');const p=prompt('Enter current PIN:');if(!p)return;pinDigest(p).then(h=>{if(h!==S.pinHash)return alert('Incorrect PIN.');delete S.pinHash;save();$('pinStatus').textContent='PIN lock is off.';alert('PIN removed.')})};
+if(S.pinHash){$('pinStatus').textContent='PIN lock is enabled.';const ov=document.createElement('div');ov.id='lockScreen';ov.innerHTML='<div class="lockbox"><div style="font-size:42px">🔐</div><h2>App Locked</h2><p>Enter your PIN to continue</p><input id="unlockPin" class="fld" type="password" inputmode="numeric" maxlength="6" placeholder="••••"><button class="btn2" id="unlockBtn" style="width:100%;padding:12px">Unlock</button><p id="unlockMsg" class="sm"></p></div>';document.body.appendChild(ov);$('unlockBtn').onclick=async()=>{const h=await pinDigest($('unlockPin').value);if(h===S.pinHash)ov.remove();else{$('unlockMsg').textContent='Incorrect PIN. Try again.';$('unlockPin').value=''}}}
+// Language picker. All requested languages are selectable; dashboard/settings headings are translated.
+const LANG={
+ en:['Total Saved','Days Completed','Remaining','Saving History','Settings','Statistics & Progress','Backup & Restore','Indian & Odisha Calendar'],
+ hi:['कुल जमा','पूरे दिन','बाकी राशि','बचत का रिकॉर्ड','सेटिंग्स','आंकड़े और प्रगति','बैकअप और रीस्टोर','भारतीय और ओडिशा कैलेंडर'],
+ hinglish:['Total Jama','Din Complete','Baki Paisa','Saving History','Settings','Statistics aur Progress','Backup aur Restore','Indian aur Odisha Calendar'],
+ or:['ମୋଟ ସଞ୍ଚୟ','ସମ୍ପୂର୍ଣ୍ଣ ଦିନ','ବାକି ଟଙ୍କା','ସଞ୍ଚୟ ରେକର୍ଡ','ସେଟିଂସ୍','ପରିସଂଖ୍ୟାନ ଓ ପ୍ରଗତି','ବ୍ୟାକଅପ୍ ଓ ରିଷ୍ଟୋର୍','ଭାରତୀୟ ଓ ଓଡ଼ିଶା କ୍ୟାଲେଣ୍ଡର'],
+ bn:['মোট সঞ্চয়','সম্পন্ন দিন','বাকি টাকা','সঞ্চয়ের ইতিহাস','সেটিংস','পরিসংখ্যান ও অগ্রগতি','ব্যাকআপ ও রিস্টোর','ভারতীয় ও ওড়িশা ক্যালেন্ডার'],
+ ta:['மொத்த சேமிப்பு','முடிந்த நாட்கள்','மீதமுள்ள தொகை','சேமிப்பு வரலாறு','அமைப்புகள்','புள்ளிவிவரங்கள்','காப்புப்பிரதி','இந்திய மற்றும் ஒடிசா நாட்காட்டி'],
+ te:['మొత్తం పొదుపు','పూర్తయిన రోజులు','మిగిలిన మొత్తం','పొదుపు చరిత్ర','సెట్టింగులు','గణాంకాలు','బ్యాకప్ మరియు రీస్టోర్','భారతీయ మరియు ఒడిశా క్యాలెండర్'],
+ pa:['ਕੁੱਲ ਬਚਤ','ਪੂਰੇ ਦਿਨ','ਬਾਕੀ ਰਕਮ','ਬਚਤ ਦਾ ਰਿਕਾਰਡ','ਸੈਟਿੰਗਾਂ','ਅੰਕੜੇ ਅਤੇ ਤਰੱਕੀ','ਬੈਕਅੱਪ ਅਤੇ ਰੀਸਟੋਰ','ਭਾਰਤੀ ਅਤੇ ਓਡੀਸ਼ਾ ਕੈਲੰਡਰ']
+};
+function applyLanguage(code){const d=LANG[code]||LANG.en;document.querySelectorAll('.st span')[0].textContent=d[0];document.querySelectorAll('.st span')[1].textContent=d[1];document.querySelectorAll('.st span')[2].textContent=d[2];const hs=document.querySelector('.phead .hl');if(hs)hs.textContent='📒 '+d[3];$('analyticsPanel').querySelector('.hl').textContent='📊 '+d[5];$('dataPanel').querySelector('.upgrade-title').textContent='🛡️ '+d[6];document.querySelector('#holidayLegend .upgrade-title').textContent='🗓️ '+d[7];$('settingsPanel').querySelector('b').textContent='⚙️ '+d[4];$('settingsPanel').querySelector('.srow:last-child span').textContent=code==='hi'?'भाषा':code==='or'?'ଭାଷା':code==='bn'?'ভাষা':code==='ta'?'மொழி':code==='te'?'భాష':code==='pa'?'ਭਾਸ਼ਾ':code==='hinglish'?'Language':'Language';const labels={en:['Flip Card','Add Saving','Enable Reminder','Test (10 sec)','Pause & Catch-up','My Dream','Reminder Time','Save reminder time','Today','Back to today'],hi:['कार्ड खोलें','बचत जोड़ें','रिमाइंडर चालू करें','टेस्ट (10 सेकंड)','रोकें और छूटी बचत पूरी करें','मेरा सपना','रिमाइंडर समय','समय सेव करें','आज','आज पर लौटें'],hinglish:['Card Flip Karo','Saving Add Karo','Reminder On Karo','Test (10 sec)','Pause aur Catch-up','Mera Sapna','Reminder Time','Time Save Karo','Aaj','Aaj par wapas'],or:['କାର୍ଡ ଖୋଲନ୍ତୁ','ସଞ୍ଚୟ ଯୋଡନ୍ତୁ','ରିମାଇଣ୍ଡର ଚାଲୁ କରନ୍ତୁ','ପରୀକ୍ଷା (୧୦ ସେକେଣ୍ଡ)','ବିରତି ଓ ବାକି ସଞ୍ଚୟ','ମୋ ସ୍ୱପ୍ନ','ରିମାଇଣ୍ଡର ସମୟ','ସମୟ ସଞ୍ଚୟ କରନ୍ତୁ','ଆଜି','ଆଜିକୁ ଫେରନ୍ତୁ'],bn:['কার্ড ফ্লিপ করুন','সঞ্চয় যোগ করুন','রিমাইন্ডার চালু করুন','পরীক্ষা (১০ সেকেন্ড)','বিরতি ও বাকি সঞ্চয়','আমার স্বপ্ন','রিমাইন্ডারের সময়','সময় সংরক্ষণ করুন','আজ','আজকে ফিরুন'],ta:['அட்டையைத் திற','சேமிப்பைச் சேர்','நினைவூட்டலை இயக்கு','சோதனை (10 வினாடி)','இடைநிறுத்தம் மற்றும் மீதமுள்ள சேமிப்பு','என் கனவு','நினைவூட்டல் நேரம்','நேரத்தைச் சேமி','இன்று','இன்றுக்குத் திரும்பு'],te:['కార్డును తిప్పండి','పొదుపు జోడించండి','రిమైండర్ ఆన్ చేయండి','పరీక్ష (10 సెకన్లు)','విరామం మరియు మిగిలిన పొదుపు','నా కల','రిమైండర్ సమయం','సమయాన్ని సేవ్ చేయండి','ఈ రోజు','ఈ రోజుకు తిరిగి'],pa:['ਕਾਰਡ ਫਲਿੱਪ ਕਰੋ','ਬਚਤ ਜੋੜੋ','ਰਿਮਾਈਂਡਰ ਚਾਲੂ ਕਰੋ','ਟੈਸਟ (10 ਸਕਿੰਟ)','ਰੋਕੋ ਅਤੇ ਬਾਕੀ ਬਚਤ','ਮੇਰਾ ਸੁਪਨਾ','ਰਿਮਾਈਂਡਰ ਸਮਾਂ','ਸਮਾਂ ਸੰਭਾਲੋ','ਅੱਜ','ਅੱਜ ਵੱਲ ਵਾਪਸ']};const a=labels[code]||labels.en;$('flip').textContent='🎴 '+a[0];$('add').textContent='➕ '+a[1];$('notif').textContent='🔔 '+a[2];$('test').textContent='🧪 '+a[3];$('pause').textContent='⏸ '+a[4];$('dreamBox').dataset.label=a[5];$('saveReminder').textContent=a[7];$('gotoday').textContent='📍 '+a[8];$('back').textContent='↩ '+a[9]}
+$('languageSelect').value=localStorage.getItem('save365_language')||S.language||'en';applyLanguage($('languageSelect').value);$('languageSelect').onchange=e=>{S.language=e.target.value;localStorage.setItem('save365_language',S.language);save();applyLanguage(S.language)};
+// Edit a saved amount; this is an explicit manual correction and may change the original random amount.
+$('hist').addEventListener('click',e=>{const b=e.target.closest('.edit-saving');if(!b)return;const n=+b.dataset.n,old=+S.flips[n],v=prompt('Correct amount for Day '+n+' (INR):',old);if(v===null)return;const amount=Number(v);if(!Number.isFinite(amount)||amount<=0)return alert('Enter a valid amount greater than zero.');if(!confirm('Change Day '+n+' from '+rs2(old)+' to '+rs2(amount)+'?'))return;S.flips[n]=Math.round(amount*100)/100;save();render();refreshAnalytics()});
+// Animate all three dashboard counters with a flip effect after each render.
+const baseRender=render;render=function(){baseRender();refreshAnalytics();['tot','cnt','left'].forEach(id=>{const el=$(id);if(el){el.closest('.st').classList.remove('flip-update');void el.offsetWidth;el.closest('.st').classList.add('flip-update')}})};
+$('fake').min=YEAR+'-01-01';$('fake').max=YEAR+'-12-31';if(!S.target)S.target=10000;if(!S.reminderTime)S.reminderTime='16:00';if(!S.language)S.language='en';save();
+
+render();
+</script>
+</body>
+</html>
