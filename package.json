@@ -1,14 +1,17 @@
 {
   "name": "saving365",
-  "version": "3.0.0",
+  "version": "1.0.0",
   "private": true,
   "dependencies": {
     "@capacitor/android": "^6.1.2",
     "@capacitor/core": "^6.1.2",
-    "@capacitor/local-notifications": "^6.1.0"
+    "@capacitor/device": "^6.0.1",
+    "@capacitor/filesystem": "^6.0.1",
+    "@capacitor/local-notifications": "^6.1.0",
+    "@capacitor/preferences": "^6.0.2",
+    "@capacitor/share": "^6.0.2"
   },
   "devDependencies": {
     "@capacitor/cli": "^6.1.2"
-  },
-  "description": "Professional animated multi-year savings challenge with backup, reports and reminders"
+  }
 }
